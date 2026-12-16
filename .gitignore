@@ -221,3 +221,5 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+CTF_tutorial_for_crystallographers_with_outputs.ipynb
