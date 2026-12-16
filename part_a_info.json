@@ -1,0 +1,15 @@
+{
+ "model_file": "resnet18_full.pt",
+ "model_sha256": "a80f2f4fda1fcb5ceee5bcac899f747caac8595213fd5fc08620d51e85da698d",
+ "model": "resnet18 / full, 15.4 M parameters, validation score 99.0 (saved at step/epoch 85000)",
+ "made": "2026-12-16",
+ "ctf_cases": 60,
+ "defocus_nm_range": [
+  -149.72,
+  -21.27
+ ],
+ "astigmatism_nm_range": [
+  0.61,
+  38.89
+ ]
+}
