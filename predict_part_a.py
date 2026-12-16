@@ -1,15 +1,15 @@
 """Part A predictions: defocus and astigmatism for the 60 challenge CTF cases, from the trained CNN alone.
 
-    python predict_part_a.py                      # writes submission/predictions.csv
+    python predict_part_a.py                      # updates the team's predictions.csv (the 60 CTF rows)
     python predict_part_a.py --test               # also scores the model on our 200-image test set first
     python predict_part_a.py --model path/to/resnet18_full.pt
 
-submission/predictions.csv has one row for every challenge case (CTF and diffraction), with the columns the
-organisers' scorer expects: case, defocus_nm, astigmatism_nm, astigmatism_deg, specimen, a_A.
-  * CTF rows: filled in here.
-  * Diffraction rows (Part B): left blank for the Part B team to fill in. If the file already exists, whatever is
-    in its specimen and a_A columns is kept, so re-running this script never wipes Part B's answers.
-submission/part_a_info.json records which model made the predictions (name, SHA-256, validation score).
+predictions.csv (in the repo's top folder) is the team's submission: one row for every challenge case, with the
+columns the organisers' scorer expects: case, defocus_nm, astigmatism_nm, astigmatism_deg, specimen, a_A.
+  * CTF rows (Part A): written here.
+  * Diffraction rows (Part B): whatever is in their specimen and a_A columns is kept, so running this script never
+    changes Part B's answers.
+part_a_info.json records which model made the Part A predictions (file name, SHA-256, validation score).
 
 The model is the ResNet-18 trained on the HPC with HPC/train_ctf_cnn.py (--arch resnet18 --input full). It is not
 in git (61 MB): by default it is looked for in HPC/models/ and in the shared Drive's Part A/HPC/ and Part A/models/.
@@ -32,7 +32,6 @@ import ctf_pipeline as cp  # noqa: E402
 
 CHALLENGE = os.path.join(REPO, "03-analysis-ground-truth", "data")
 TEST_SET = os.path.join(REPO, "ctf_test_set")
-OUT_DIR = os.path.join(REPO, "submission")
 COLUMNS = ["case", "defocus_nm", "astigmatism_nm", "astigmatism_deg", "specimen", "a_A"]
 MODEL_NAME = "resnet18_full.pt"
 DRIVE_PART_A = os.path.join("Shared drives", "ML_For_Microscopy_Hackathon", "Sheffield-Younguns-1-09", "Part A")
@@ -89,7 +88,7 @@ def score_test_set(cnn):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model", default=None, help=f"path to {MODEL_NAME} (default: search HPC/models and the shared Drive)")
-    ap.add_argument("--out", default=os.path.join(OUT_DIR, "predictions.csv"))
+    ap.add_argument("--out", default=os.path.join(REPO, "predictions.csv"))
     ap.add_argument("--test", action="store_true", help="score the model on the 200-image test set first (needs ctf_test_set/)")
     ap.add_argument("--device", default=None)
     args = ap.parse_args()
@@ -109,9 +108,10 @@ def main():
     ours = {n: {"defocus_nm": f"{d:.2f}", "astigmatism_nm": f"{a:.2f}", "astigmatism_deg": f"{t:.2f}"} for n, (d, a, t) in zip(names, est)}
 
     # one row per challenge case, in the organisers' order; keep anything Part B has already filled in
-    existing = {}
+    existing, newline = {}, "\n"
     if os.path.exists(args.out):
         existing = {r["case"]: r for r in csv.DictReader(open(args.out))}
+        newline = "\r\n" if b"\r\n" in open(args.out, "rb").read() else "\n"     # keep the file's line endings
     rows = []
     for c in read_cases(CHALLENGE, part=None):
         row = {k: "" for k in COLUMNS}
@@ -123,7 +123,7 @@ def main():
         rows.append(row)
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=COLUMNS)
+        w = csv.DictWriter(f, fieldnames=COLUMNS, lineterminator=newline)
         w.writeheader(); w.writerows(rows)
 
     info = {"model_file": os.path.basename(path), "model_sha256": sha, "model": cnn["description"],
@@ -131,6 +131,7 @@ def main():
             "defocus_nm_range": [round(float(est[:, 0].min()), 2), round(float(est[:, 0].max()), 2)],
             "astigmatism_nm_range": [round(float(est[:, 1].min()), 2), round(float(est[:, 1].max()), 2)]}
     json.dump(info, open(os.path.join(os.path.dirname(os.path.abspath(args.out)), "part_a_info.json"), "w"), indent=1)
+    open(os.path.join(os.path.dirname(os.path.abspath(args.out)), "part_a_info.json"), "a").write("\n")
 
     n_b = sum(1 for r in rows if not r["defocus_nm"])
     filled_b = sum(1 for r in rows if not r["defocus_nm"] and r["specimen"])
