@@ -48,13 +48,12 @@ Because the truth is hidden, both parts built their own labelled data with the s
    - 7 wrong-ring failures at large astigmatism.
 3. **A physics-based fitter** adds the missing phase offset and a global search. On its own benchmark it
    reaches 95.8 against the reference's 88.1.
-4. **A CNN trained on a laptop.** 10,000 simulated images, 1.9 M parameters, under 5 minutes on an Apple M2 GPU:
-   **91.3**.
-5. **A CNN trained on a university HPC.** We wrote an exact GPU copy of TEM-view's image formation, so every training
+4. **A CNN trained on a laptop.** 10,000 simulated images, 1.9 M parameters: scores 91.3.
+5. **A CNN trained on a HPC.** An exact GPU copy of TEM-view's image formation, so every training
    batch has brand-new optics and fresh noise. A ResNet-18 on the full-resolution power spectrum was trained on
-   12.8 million images in 78 minutes: **99.4**.
+   12.8 million images: scores 99.4.
 6. **Physics refinement tested and rejected.** Refining the CNN's answer with the classical fit makes it worse
-   (96.1), so the submission uses the CNN alone.
+   (96.1).
 
 ## Part B: specimen and lattice parameter (diffraction)
 
@@ -73,7 +72,6 @@ Because the truth is hidden, both parts built their own labelled data with the s
    spot fit on every specimen.
 
 ## Results
-![Part A test-set scores](Part_A/figures/part_a_test_scores.png)
 
 | Part A method (our 200-image test set) | score | cases below 50 |
 | --- | --- | --- |
@@ -158,7 +156,8 @@ git clone https://github.com/Advanced-EM/TEM-view-hackathon-2026.git
 - **Retrain the HPC model:** see the header of `Part_A/HPC/train_ctf_cnn.py` (SLURM example included).
 
 ## Conclusions
-- **Part A:** a ResNet-18 trained on 12.8 million simulated images scores **99.4** on our 200-image test set, against
+- **Part A:** the improved physics based fitter adds the missing phase offset and a global search. On its own benchmark it
+   reaches 95.8 against the reference's 88.1. A ResNet-18 trained on 12.8 million simulated images scores **99.4** on our 200-image test set, against
   **88.4** for TEM-view's reference fitter, with no failures. It needed an exact GPU copy of the simulator's image
   formation. We also found the cause of the reference fitter's defocus bias: its CTF model leaves out amplitude contrast.
 - **Part B:** a spot fit checked against simulated templates identifies every simulated test specimen correctly. On
