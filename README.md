@@ -81,8 +81,18 @@ Because the truth is hidden, both parts built their own labelled data with the s
 
 The HPC CNN scores 99.1–99.6 at every dose, including 50 e⁻/px. Its median errors are 0.13 nm in defocus and
 0.09 nm in astigmatism, against tolerances of 5 nm and 3 nm. Images corrected with its numbers are as close to the
-true specimen as images corrected with the true values (correlation 0.861 against 0.862). In Part B, the template-checked spot fit
-identified every simulated test pattern correctly.
+true specimen as images corrected with the true values (correlation 0.861 against 0.862).
+
+| Part B test (simulated, known truth) | patterns | spot fit: score (specimen right) | + template check: score (specimen right) |
+| --- | --- | --- | --- |
+| Room temperature | 60 | 85.9 (87 %) | **99.3 (100 %)** |
+| Other temperatures (90–1200 K) | 48 | 91.1 (92 %) | **98.2 (100 %)** |
+| Camera length miscalibrated by ±1 % | 30 | 50.5 (90 %) | **55.6 (100 %)** |
+
+The template check fixed every wrong or missing specimen, mostly gold at long camera lengths, where few spots are
+visible. At room temperature the lattice parameter's rms error is 0.0025 Å, against a tolerance of 0.02 Å. A 1 %
+camera-length error shifts it by about 0.04 Å, which is why the third test stays low. On the 32 challenge patterns,
+the spot fit and the template match agree on every specimen (template correlation 0.98–1.00).
 
 ## Future Directions
 - **One CTF model for any microscope** (Part A, *not part of the submission*):
