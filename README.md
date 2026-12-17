@@ -48,7 +48,7 @@ Because the truth is hidden, both parts built their own labelled data with the s
    - a systematic defocus bias of about −1.1 nm, caused by the missing amplitude contrast in its CTF model;
    - overestimated small astigmatism;
    - 7 wrong-ring failures at large astigmatism.
-3. **A physics-based fitter** (Mridul) adds the missing phase offset and a global search. On its own benchmark it
+3. **A physics-based fitter** adds the missing phase offset and a global search. On its own benchmark it
    reaches 95.8 against the reference's 88.1.
 4. **A CNN trained on a laptop.** 10,000 simulated images, 1.9 M parameters, under 5 minutes on an Apple M2 GPU:
    **91.3**.
