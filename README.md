@@ -41,7 +41,6 @@ Because the truth is hidden, both parts built their own labelled data with the s
 - Produce a single submission file, [`predictions.csv`](predictions.csv), with all 92 answers.
 
 ## Part A: defocus and astigmatism (CTF)
-*Joshua Berry (machine learning), Mridul Shrestha (physics-based fitter), Tamanna Mishra (data set-up and early analysis)*
 
 1. **A test set with known answers.** 200 images matching the challenge's simulator settings, noise statistics and
    file formats. The organisers' scorer runs on it unchanged.
@@ -60,7 +59,6 @@ Because the truth is hidden, both parts built their own labelled data with the s
    (96.1), so the submission uses the CNN alone.
 
 ## Part B: specimen and lattice parameter (diffraction)
-*Nathan Berry*
 
 1. **Spot fit.** Find the pattern centre and the diffraction spots, convert spot distances to |g|, index them for each
    candidate crystal (FCC Au, diamond Si, simple-cubic SrTiO₃) and fit the lattice parameter. Keep the candidate that
