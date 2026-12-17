@@ -223,3 +223,18 @@ __marimo__/
 .streamlit/secrets.toml
 
 CTF_tutorial_for_crystallographers_with_outputs.ipynb
+
+# ---- added for the submission layout ----
+# macOS, editor and assistant files
+.DS_Store
+.claude/
+# local links/clones of the hackathon kit and simulator (each person has their own)
+challenges
+kit
+kit-repo
+TEM-view
+# scratch outputs written when notebooks are re-run (the submission is the top-level predictions.csv)
+predictions_starter.csv
+per_case_scores.png
+Part_A/ctf_test_set/corrected_*.npz
+Part_A/HPC/models/*_last.pt
