@@ -26,7 +26,7 @@ The organisers' data are in [`03-analysis-ground-truth/`](03-analysis-ground-tru
 - `data/diffraction/diff-000.npz` … `diff-031.npz`: the 32 Part B patterns (camera lengths 600–2000 mm);
 - `score_analysis.py`: the official scorer.
 
-
+Because the truth is hidden, both parts built their own labelled data with the same simulator:
 - **Part A:** a 200-image **test set** made like the challenge images (in [`Part_A/ctf_test_set/`](Part_A/ctf_test_set/)),
   a 10,000-image training set (on the team's shared Google Drive), and, on the HPC, **12.8 million** images generated
   on the GPU during training.
