@@ -15,8 +15,7 @@ TEM-view's own reference CTF fitter scores about 85 on Part A. The challenge ask
 and why it loses accuracy.
 
 ### Authors
-**Tamanna Mishra, Mridul Shrestha, Nathan Berry, Joshua Berry,, Joseph Baylay**
-
+**Tamanna Mishra, Mridul Shrestha, Joseph Baylay, Nathan Berry, Joshua Berry**
 *University of Sheffield, UK*
 
 ## Data
@@ -158,13 +157,6 @@ git clone https://github.com/Advanced-EM/TEM-view-hackathon-2026.git
 - **The notebooks** run from their own folders. Part A's notebooks load saved data and models by default. Switches at
   the top of `Part_A_1_local_CNN.ipynb` regenerate each step.
 - **Retrain the HPC model:** see the header of `Part_A/HPC/train_ctf_cnn.py` (SLURM example included).
-
-## Citation
-If you use this work, please cite:
-```
-J. Berry, N. Berry, M. Shrestha and T. Mishra, "Sheffield-younguns: Problem 1.9, Analysis Against Known Truth",
-Machine Learning for Microscopy Hackathon 3 (2026). https://github.com/Bezz129/Sheffield-younguns-Challenge1.9
-```
 
 ## Conclusions
 - **Part A:** a ResNet-18 trained on 12.8 million simulated images scores **99.4** on our 200-image test set, against
