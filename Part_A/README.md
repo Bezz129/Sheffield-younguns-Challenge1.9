@@ -23,7 +23,7 @@ carbon (200 kV, Cs 1.2 mm, 0.893 Å/px, 224 × 224 px; 50, 200 and 1000 e⁻/px 
 | `models/cnn_v1.pt` | the local CNN from notebook 1, plus its history |
 | `ctf_tools.py` | loading cases, showing an image with its Thon rings, running TEM-view's fitter, scoring |
 | `ctf_pipeline.py` | loading any of our models, and the physics refinement |
-| `predict_part_a.py` | writes the 60 Part A rows of `../predictions.csv` (keeps Part B's rows) and `part_a_info.json` |
+| `predict_part_a.py` | writes the team's `../predictions.csv`: the 60 Part A rows, merged with Part B's `../Part_B/predictions_partB.csv`; and `part_a_info.json` |
 | `ctf_test_set/` | the 200 test images (`ctf/`), `cases.csv`, `TRUTH.csv`, and saved predictions of each method |
 | `figures/` | the summary figure used in the repository README |
 | `Future_work_general_CNN/` | **future work, not part of the submission**: one CNN for any uncorrected microscope |

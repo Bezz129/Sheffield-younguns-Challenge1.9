@@ -1,18 +1,19 @@
 """Part A predictions: defocus and astigmatism for the 60 challenge CTF cases, from the trained CNN alone.
 
-    python predict_part_a.py                      # updates the team's predictions.csv (the 60 CTF rows)
+    python predict_part_a.py                      # writes the team's predictions.csv (Part A + Part B)
     python predict_part_a.py --test               # also scores the model on our 200-image test set first
     python predict_part_a.py --model path/to/resnet18_full.pt
 
 predictions.csv (in the repo's top folder) is the team's submission: one row for every challenge case, with the
 columns the organisers' scorer expects: case, defocus_nm, astigmatism_nm, astigmatism_deg, specimen, a_A.
   * CTF rows (Part A): written here.
-  * Diffraction rows (Part B): whatever is in their specimen and a_A columns is kept, so running this script never
-    changes Part B's answers.
+  * Diffraction rows (Part B): taken from Part B's own file, ../Part_B/predictions_partB.csv (written by
+    Part_B_Notebook.ipynb). If that file is missing, the specimen and a_A already in predictions.csv are kept.
+    Either way, running this script never changes Part B's answers.
 part_a_info.json records which model made the Part A predictions (file name, SHA-256, validation score).
 
-The model is the ResNet-18 trained on the HPC with HPC/train_ctf_cnn.py (--arch resnet18 --input full). It is not
-in git (61 MB): by default it is looked for in HPC/models/ and in the shared Drive's Part A/HPC/ and Part A/models/.
+The model is the ResNet-18 trained on the HPC with HPC/train_ctf_cnn.py (--arch resnet18 --input full), in
+HPC/models/ (also looked for in the shared Drive's Part A/HPC/ and Part A/models/).
 Needs numpy, pandas and PyTorch.
 """
 import argparse
@@ -33,6 +34,7 @@ import ctf_pipeline as cp  # noqa: E402
 
 CHALLENGE = os.path.join(REPO, "03-analysis-ground-truth", "data")
 TEST_SET = os.path.join(PART_A, "ctf_test_set")
+PART_B_FILE = os.path.join(REPO, "Part_B", "predictions_partB.csv")   # Part B's answers
 COLUMNS = ["case", "defocus_nm", "astigmatism_nm", "astigmatism_deg", "specimen", "a_A"]
 MODEL_NAME = "resnet18_full.pt"
 DRIVE_PART_A = os.path.join("Shared drives", "ML_For_Microscopy_Hackathon", "Sheffield-Younguns-1-09", "Part A")
@@ -90,6 +92,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model", default=None, help=f"path to {MODEL_NAME} (default: search HPC/models and the shared Drive)")
     ap.add_argument("--out", default=os.path.join(REPO, "predictions.csv"))
+    ap.add_argument("--part-b", default=PART_B_FILE, help="Part B's predictions (default: ../Part_B/predictions_partB.csv)")
     ap.add_argument("--test", action="store_true", help="score the model on the 200-image test set first (needs ctf_test_set/)")
     ap.add_argument("--device", default=None)
     args = ap.parse_args()
@@ -113,6 +116,10 @@ def main():
     if os.path.exists(args.out):
         existing = {r["case"]: r for r in csv.DictReader(open(args.out))}
         newline = "\r\n" if b"\r\n" in open(args.out, "rb").read() else "\n"     # keep the file's line endings
+    if args.part_b and os.path.exists(args.part_b):                             # Part B's own file takes precedence
+        existing.update({r["case"]: r for r in csv.DictReader(open(args.part_b)) if r["case"].startswith("diff")})
+        if not os.path.exists(args.out):
+            newline = "\r\n" if b"\r\n" in open(args.part_b, "rb").read() else "\n"
     rows = []
     for c in read_cases(CHALLENGE, part=None):
         row = {k: "" for k in COLUMNS}

@@ -121,11 +121,13 @@ identified every simulated test pattern correctly.
     `exit_wave_au_20nm.npz`, and `models/resnet18_full.pt`, **the submitted model**, with its training history.
   - `models/cnn_v1.pt`: the local CNN.
   - `ctf_tools.py`, `ctf_pipeline.py`: shared helpers (loading, display, scoring, model loading, physics refinement).
-  - `predict_part_a.py`: writes the 60 Part A rows of `predictions.csv`. `part_a_info.json` records the model used.
+  - `predict_part_a.py`: writes `predictions.csv`, merging the 60 Part A rows with Part B's 32 rows.
+    `part_a_info.json` records the model used.
   - `ctf_test_set/`: our 200 test images with their true answers, and saved predictions.
   - `Future_work_general_CNN/`: the general-microscope model (future work, not part of the submission).
 - `Part_B/`: diffraction ([folder README](Part_B/README.md)).
   - `Part_B_Notebook.ipynb`: spot fit, tests against simulated truth, template check, and the final Part B answers.
+  - `predictions_partB.csv`: the 32 Part B answers, written by the notebook.
 
 ---
 
@@ -148,7 +150,7 @@ git clone https://github.com/Advanced-EM/TEM-view-hackathon-2026.git
 - **Reproduce the Part A predictions** (a laptop is enough; no simulator needed):
   ```bash
   cd Part_A
-  python predict_part_a.py          # rewrites the 60 CTF rows of ../predictions.csv, keeping Part B's rows
+  python predict_part_a.py          # writes ../predictions.csv: Part A rows + Part B rows from ../Part_B/predictions_partB.csv
   ```
 - **Score a method on the Part A test set** with the organisers' scorer:
   ```bash
@@ -173,5 +175,6 @@ Machine Learning for Microscopy Hackathon 3 (2026). https://github.com/Bezz129/S
 - **Part B:** a spot fit checked against simulated templates identifies every simulated test specimen correctly. On
   the challenge patterns, the template match and the spot fit agree on every specimen.
 - **The final output of the project is [`predictions.csv`](predictions.csv)**: 92 rows, one per challenge case. It
-  holds the 60 Part A answers (defocus, astigmatism, angle) from the HPC CNN, made by `Part_A/predict_part_a.py`, and
-  the 32 Part B answers (specimen, lattice parameter) from `Part_B/Part_B_Notebook.ipynb`.
+  holds the 60 Part A answers (defocus, astigmatism, angle) from the HPC CNN and the 32 Part B answers (specimen,
+  lattice parameter) from `Part_B/Part_B_Notebook.ipynb` (`Part_B/predictions_partB.csv`). `Part_A/predict_part_a.py`
+  merges the two.

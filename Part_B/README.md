@@ -14,8 +14,9 @@ its lattice parameter a.
    including why mistakes lean towards SrTiO₃ and when silicon can look like SrTiO₃;
 5. an improvement: **checking each answer against simulated templates** of every specimen at the same camera length,
    which identifies all simulated test patterns correctly;
-6. the final answers, written into the 32 diffraction rows of the team's `../predictions.csv` (the 60 Part A rows are
-   kept).
+6. the final answers, written to [`predictions_partB.csv`](predictions_partB.csv) (the same columns as the
+   submission, with the Part A columns blank). `../Part_A/predict_part_a.py` merges them with the Part A answers
+   into the team's `../predictions.csv`.
 
 The notebook runs from this folder, with TEM-view and the hackathon kit cloned next to the repository (see the main
 README).
