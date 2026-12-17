@@ -30,8 +30,7 @@ Because the truth is hidden, both parts built their own labelled data with the s
 - **Part A:** a 200-image **test set** made like the challenge images (in [`Part_A/ctf_test_set/`](Part_A/ctf_test_set/)),
   a 10,000-image training set (on the team's shared Google Drive), and, on the HPC, **12.8 million** images generated
   on the GPU during training.
-- **Part B:** simulated diffraction patterns at room temperature, at other temperatures (thermal expansion changes the
-  lattice parameter) and with a miscalibrated camera length.
+- **Part B:** simulated diffraction patterns at a range of temperatures (90 K - 1200 K) and with a miscalibrated camera length.
 
 ## Objectives
 - Beat TEM-view's reference CTF fitter on Part A, and explain where and why it loses accuracy.
