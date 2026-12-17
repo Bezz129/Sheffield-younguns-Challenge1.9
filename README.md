@@ -3,7 +3,7 @@
 ## Project Overview
 This repository holds the work of team **Sheffield-younguns** at the **Machine Learning for Microscopy Hackathon 3**
 (15–17 December 2026), Problem 1.9 (TEM-view Challenge 3: *analysis against known truth*). Every image in the
-challenge was simulated with the TEM-view microscope simulator, so the right answers are known to the organisers.
+challenge was simulated with the TEM-view microscope simulator.
 Our task was to recover them as accurately as possible from the images alone, in two parts:
 
 - **Part A: contrast transfer function (CTF).** Measure the **defocus**, **two-fold astigmatism** and **astigmatism
@@ -24,7 +24,7 @@ The organisers' data are in [`03-analysis-ground-truth/`](03-analysis-ground-tru
 - `data/ctf/ctf-000.npz` … `ctf-059.npz`: the 60 Part A images (224 × 224 px, 200 kV, Cs 1.2 mm, 0.893 Å/px; doses
   of 50, 200 and 1000 e⁻/px and noise-free);
 - `data/diffraction/diff-000.npz` … `diff-031.npz`: the 32 Part B patterns (camera lengths 600–2000 mm);
-- `score_analysis.py`: the official scorer. The true answers are held back by the organisers.
+- `score_analysis.py`: the official scorer.
 
 Because the truth is hidden, both parts built their own labelled data with the same simulator:
 - **Part A:** a 200-image **test set** made like the challenge images (in [`Part_A/ctf_test_set/`](Part_A/ctf_test_set/)),
