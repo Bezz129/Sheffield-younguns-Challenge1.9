@@ -75,11 +75,11 @@ Because the truth is hidden, both parts built their own labelled data with the s
 | Part A method (our 200-image test set) | score | cases below 50 |
 | --- | --- | --- |
 | TEM-view reference fitter | 88.4 | 7 |
-| Local CNN (laptop) | 91.3 | 1 |
+| Local CNN | 91.3 | 1 |
 | HPC CNN + physics fit with amplitude contrast | 96.1 | 0 |
-| **HPC CNN (submitted)** | **99.4** | **0** |
+| **HPC CNN** | **99.4** | **0** |
 
-The submitted CNN scores 99.1–99.6 at every dose, including 50 e⁻/px. Its median errors are 0.13 nm in defocus and
+The HPC CNN scores 99.1–99.6 at every dose, including 50 e⁻/px. Its median errors are 0.13 nm in defocus and
 0.09 nm in astigmatism, against tolerances of 5 nm and 3 nm. Images corrected with its numbers are as close to the
 true specimen as images corrected with the true values (correlation 0.861 against 0.862). In Part B, the template-checked spot fit
 identified every simulated test pattern correctly.
@@ -156,9 +156,7 @@ git clone https://github.com/Advanced-EM/TEM-view-hackathon-2026.git
 
 ## Conclusions
 - **Part A:** the improved physics based fitter adds the missing phase offset and a global search. On its own benchmark it
-   reaches 95.8 against the reference's 88.1. A ResNet-18 trained on 12.8 million simulated images scores **99.4** on our 200-image test set, against
-  **88.4** for TEM-view's reference fitter, with no failures. It needed an exact GPU copy of the simulator's image
-  formation. We also found the cause of the reference fitter's defocus bias: its CTF model leaves out amplitude contrast.
+   reaches 95.8 against the reference's 88.1. A ResNet-18 trained on 12.8 million simulated images scores **99.4** on our 200-image test set, with no failures.
 - **Part B:** a spot fit checked against simulated templates identifies every simulated test specimen correctly. On
   the challenge patterns, the template match and the spot fit agree on every specimen.
 - **The final output of the project is [`predictions.csv`](predictions.csv)**: 92 rows, one per challenge case. It
