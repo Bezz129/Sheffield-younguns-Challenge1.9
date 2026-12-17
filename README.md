@@ -52,8 +52,7 @@ Because the truth is hidden, both parts built their own labelled data with the s
 5. **A CNN trained on a HPC.** An exact GPU copy of TEM-view's image formation, so every training
    batch has brand-new optics and fresh noise. A ResNet-18 on the full-resolution power spectrum was trained on
    12.8 million images: scores 99.4.
-6. **Physics refinement tested and rejected.** Refining the CNN's answer with the classical fit makes it worse
-   (96.1).
+6. **Physics refinement.** Refining the CNN's answer with the classical fit makes it worse: scores 96.1.
 
 ## Part B: specimen and lattice parameter (diffraction)
 
