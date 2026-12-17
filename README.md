@@ -166,7 +166,7 @@ git clone https://github.com/Advanced-EM/TEM-view-hackathon-2026.git
 
 ## Conclusions
 - **Part A:** the improved physics based fitter adds the missing phase offset and a global search. On its own benchmark it
-   reaches 95.8 against the reference's 88.1. A ResNet-18 trained on 12.8 million simulated images scores **99.4** on our 200-image test set, with no failures.
+   reaches 95.8 against the reference's 88.1. A ResNet-18 trained on 12.8 million simulated images scores **99.4** on a 200-image test set, compared to the reference fitters 88.4, with no    failures.
 - **Part B:** a spot fit checked against simulated templates identifies every simulated test specimen correctly. On
   the challenge patterns, the template match and the spot fit agree on every specimen.
 - **The final output of the project is [`predictions.csv`](predictions.csv)**: 92 rows, one per challenge case. It
