@@ -15,7 +15,7 @@ TEM-view's own reference CTF fitter scores about 85 on Part A. The challenge ask
 and why it loses accuracy.
 
 ### Authors
-**Joshua Berry, Nathan Berry, Mridul Shrestha, Tamanna Mishra**
+**Joshua Berry, Nathan Berry, Mridul Shrestha, Tamanna Mishra, Joseph Baylay**
 
 *University of Sheffield, UK*
 
