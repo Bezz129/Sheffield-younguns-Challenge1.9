@@ -110,7 +110,7 @@ the spot fit and the template match agree on every specimen (template correlatio
   error in the tests), so a calibration standard would be needed on a real microscope.
 
 ## Code Structure
-📂 **Files & Notebooks**
+**Files & Notebooks**
 - `predictions.csv`: **the team's submission**, with all 92 answers (60 Part A rows, 32 Part B rows).
 - `03-analysis-ground-truth/`: the organisers' challenge data and scorer (unchanged).
 - `Part_A/`: CTF, defocus and astigmatism ([folder README](Part_A/README.md)).
